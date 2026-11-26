@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Английский язык 3 класс: Игрушки</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --yellow: #FFE66D;
+            --blue: #1A535C;
+            --bg: #F7FFF7;
+            --border: #2F3542;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(#4ECDC4 2px, transparent 2px);
+            background-size: 30px 30px;
+            color: var(--border);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 900px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 30px;
+            border: 5px solid var(--border);
+            box-shadow: 8px 8px 0px var(--border);
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 28px;
+            text-shadow: 2px 2px 0px var(--border);
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--blue);
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-weight: 900;
+        }
+
+        .student-info {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: var(--yellow);
+            border-radius: 20px;
+            border: 4px dashed var(--border);
+        }
+
+        .student-info input {
+            flex: 1;
+            padding: 12px;
+            border: 3px solid var(--border);
+            border-radius: 15px;
+            font-size: 16px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            outline: none;
+            box-shadow: inset 0 3px 0 rgba(0,0,0,0.1);
+            transition: transform 0.1s;
+        }
+        
+        .student-info input:focus { transform: scale(1.02); }
+
+        .task {
+            margin-bottom: 30px;
+            padding: 25px;
+            border: 4px solid var(--border);
+            border-radius: 25px;
+            background-color: #fff;
+            box-shadow: 4px 4px 0px var(--border);
+        }
+
+        .task-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-instruction {
+            font-size: 15px;
+            color: var(--blue);
+            margin-bottom: 20px;
+            font-weight: 700;
+            background: #e0fbfc;
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .task-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .task-row span.word {
+            font-size: 18px;
+            font-weight: 700;
+            min-width: 140px;
+        }
+
+        input[type="text"], select {
+            padding: 10px;
+            border: 3px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            outline: none;
+            background-color: #f1f2f6;
+        }
+
+        input[type="text"]:focus, select:focus {
+            background-color: #fff;
+            border-color: var(--secondary);
+        }
+
+        input.short-input { width: 70px; text-align: center; }
+        input.long-input { width: 100%; max-width: 350px; }
+
+        .grid-2-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Стили для Задания 2 (Сортировка) */
+        .sort-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            min-height: 80px;
+            padding: 15px;
+            background-color: #f1f2f6;
+            border: 3px dashed var(--border);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .word-chip {
+            background-color: var(--yellow);
+            border: 3px solid var(--border);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--border);
+            transition: transform 0.1s, box-shadow 0.1s;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .word-chip:hover { transform: translateY(-2px); box-shadow: 4px 4px 0px var(--border); }
+        .word-chip.selected { background-color: var(--primary); color: white; transform: scale(1.1); box-shadow: 0 0 0 3px var(--border); }
+
+        .sort-columns { display: flex; gap: 20px; }
+
+        .sort-column {
+            flex: 1;
+            min-height: 150px;
+            background-color: #e0fbfc;
+            border: 4px solid var(--border);
+            border-radius: 20px;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .sort-column:hover { background-color: #cbf3f0; }
+
+        .sort-column::before {
+            content: attr(data-title);
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 15px;
+            border: 3px solid var(--border);
+            font-family: 'Fredoka One', cursive;
+            font-size: 18px;
+        }
+
+        .sort-column[data-title="an"]::before { background-color: #ff9f43; }
+
+        /* Стили для кнопки */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background-color: var(--secondary);
+            color: white;
+            border: 4px solid var(--border);
+            border-radius: 20px;
+            font-size: 24px;
+            font-family: 'Fredoka One', cursive;
+            cursor: pointer;
+            box-shadow: 6px 6px 0px var(--border);
+            transition: transform 0.1s, box-shadow 0.1s;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+        }
+
+        .submit-btn:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0px var(--border); }
+
+        /* Экран результатов */
+        .result-container {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 30px;
+            border: 5px solid var(--border);
+            box-shadow: 8px 8px 0px var(--border);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 30px;
+        }
+
+        .result-emoji { font-size: 80px; margin-bottom: 20px; animation: bounce 2s infinite; }
+        .result-score { font-family: 'Fredoka One', cursive; font-size: 36px; color: var(--primary); margin-bottom: 10px; text-shadow: 2px 2px 0px var(--border); }
+        .result-text { font-size: 20px; font-weight: 700; color: var(--blue); margin-bottom: 30px; }
+        .quote { font-style: italic; font-size: 22px; color: var(--border); padding: 20px; background-color: var(--yellow); border-radius: 20px; border: 3px dashed var(--border); font-weight: 700; }
+
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-20px); } 60% { transform: translateY(-10px); } }
+
+        .locked { pointer-events: none; opacity: 0.8; filter: grayscale(20%); }
+
+        @media (max-width: 700px) {
+            .grid-2-col { grid-template-columns: 1fr; }
+            .student-info { flex-direction: column; }
+            .sort-columns { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app-container">
+    <h1>🧸 Подготовка к минимуму 📚</h1>
+    <h2>Английский язык. 3 класс. Тема: Игрушки 🎈</h2>
+
+    <form id="quiz-form">
+        <div class="student-info">
+            <input type="text" id="student-name" name="name" placeholder="Введи свое Имя 😊" required>
+            <input type="text" id="student-class" name="class" placeholder="Введи свой Класс 🏫" required>
+        </div>
+
+        <!-- TASK 1 -->
+        <div class="task" id="task1">
+            <div class="task-title">🎯 1. Соотнеси слова с переводом</div>
+            <div class="task-instruction">Выбери правильный перевод из списка</div>
+            <div class="grid-2-col" id="task1-container">
+                <div class="task-row"><span class="word">🎎 doll</span><select class="t1-select" data-word="doll"></select></div>
+                <div class="task-row"><span class="word">🚂 train</span><select class="t1-select" data-word="train"></select></div>
+                <div class="task-row"><span class="word">🐘 elephant</span><select class="t1-select" data-word="elephant"></select></div>
+                <div class="task-row"><span class="word">🎵 musical box</span><select class="t1-select" data-word="musical box"></select></div>
+                <div class="task-row"><span class="word">🫖 tea set</span><select class="t1-select" data-word="tea set"></select></div>
+                <div class="task-row"><span class="word">⚽ ball</span><select class="t1-select" data-word="ball"></select></div>
+                <div class="task-row"><span class="word">✈️ aeroplane</span><select class="t1-select" data-word="aeroplane"></select></div>
+                <div class="task-row"><span class="word">🐴 rocking horse</span><select class="t1-select" data-word="rocking horse"></select></div>
+            </div>
+        </div>
+
+        <!-- TASK 2 -->
+        <div class="task" id="task2">
+            <div class="task-title">🧺 2. Распредели слова по колонкам</div>
+            <div class="task-instruction">Нажми на слово в облачке, а затем нажми на нужную коробку (a или an). Чтобы вернуть слово, нажми на него в коробке.</div>
+            
+            <div class="sort-pool" id="word-pool"></div>
+
+            <div class="sort-columns">
+                <div class="sort-column" id="col-a" data-title="a" data-article="a"></div>
+                <div class="sort-column" id="col-an" data-title="an" data-article="an"></div>
+            </div>
+        </div>
+
+        <!-- TASK 3 -->
+        <div class="task" id="task3">
+            <div class="task-title">🎁 3. Чьи это вещи?</div>
+            <div class="task-instruction">Напиши по образцу: ball (Anna) - Anna's ball. Будь внимателен с апострофом!</div>
+            <div class="task-row"><span class="word">🚂 train (Larry)</span><input type="text" class="long-input t3-input" data-answer="larry's train" placeholder="Larry's train"></div>
+            <div class="task-row"><span class="word">🐴 rocking horse (Lulu)</span><input type="text" class="long-input t3-input" data-answer="lulu's rocking horse"></div>
+            <div class="task-row"><span class="word">🧸 teddy bear (Betsy)</span><input type="text" class="long-input t3-input" data-answer="betsy's teddy bear"></div>
+            <div class="task-row"><span class="word">💂 toy soldier (William)</span><input type="text" class="long-input t3-input" data-answer="william's toy soldier"></div>
+            <div class="task-row"><span class="word">🩰 ballerina (Rose)</span><input type="text" class="long-input t3-input" data-answer="rose's ballerina"></div>
+            <div class="task-row"><span class="word">👖 jeans (my big brother)</span><input type="text" class="long-input t3-input" data-answer="my big brother's jeans"></div>
+            <div class="task-row"><span class="word">🎒 school bag (my little sister)</span><input type="text" class="long-input t3-input" data-answer="my little sister's school bag"></div>
+        </div>
+
+        <!-- TASK 4 -->
+        <div class="task" id="task4">
+            <div class="task-title">👀 4. This или That?</div>
+            <div class="task-instruction">Выбери правильное слово для предложения (This - близко, That - далеко).</div>
+            <div class="grid-2-col">
+                <div class="task-row"><span>1.</span> <select class="t4-select" data-answer="this"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a desk. <i>(близко)</i></div>
+                <div class="task-row"><span>5.</span> <select class="t4-select" data-answer="that"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a lamp. <i>(далеко)</i></div>
+                <div class="task-row"><span>2.</span> <select class="t4-select" data-answer="that"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a chair. <i>(далеко)</i></div>
+                <div class="task-row"><span>6.</span> <select class="t4-select" data-answer="this"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a toy. <i>(близко)</i></div>
+                <div class="task-row"><span>3.</span> <select class="t4-select" data-answer="that"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a bed. <i>(далеко)</i></div>
+                <div class="task-row"><span>7.</span> <select class="t4-select" data-answer="this"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a pencil. <i>(близко)</i></div>
+                <div class="task-row"><span>4.</span> <select class="t4-select" data-answer="this"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is an orange. <i>(близко)</i></div>
+                <div class="task-row"><span>8.</span> <select class="t4-select" data-answer="that"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a book. <i>(далеко)</i></div>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">🚀 Проверить и отправить</button>
+    </form>
+
+    <!-- RESULT SCREEN -->
+    <div class="result-container" id="result-container">
+        <div class="result-emoji" id="result-emoji">🏆</div>
+        <div class="result-score" id="result-score"></div>
+        <div class="result-text" id="result-text"></div>
+        <div class="quote" id="quote"></div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // 1. ИНИЦИАЛИЗАЦИЯ ЗАДАНИЯ 1 (Рандомные ответы)
+    // ==========================================
+    const translations = {
+        "doll": "кукла", "train": "поезд", "elephant": "слон",
+        "musical box": "музыкальная шкатулка", "tea set": "чайный сервиз",
+        "ball": "мяч", "aeroplane": "самолет", "rocking horse": "лошадь качалка"
+    };
+    const allTranslations = Object.values(translations);
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function initTask1() {
+        document.querySelectorAll('.t1-select').forEach(select => {
+            const word = select.getAttribute('data-word');
+            const correct = translations[word];
+            
+            // Берем 2 случайных неправильных перевода
+            const wrongOptions = allTranslations.filter(t => t !== correct).sort(() => 0.5 - Math.random()).slice(0, 2);
+            
+            // Объединяем и перемешиваем
+            const options = shuffleArray([correct, ...wrongOptions]);
+            
+            select.innerHTML = '<option value="">Выбери...</option>';
+            options.forEach(opt => {
+                const el = document.createElement('option');
+                el.value = opt;
+                el.textContent = opt;
+                select.appendChild(el);
+            });
+        });
+    }
+
+    // ==========================================
+    // 2. ИНИЦИАЛИЗАЦИЯ ЗАДАНИЯ 2 (Сортировка)
+    // ==========================================
+    const task2Data = [
+        { word: 'ruler 📏', article: 'a' }, { word: 'school 🏫', article: 'a' },
+        { word: 'elephant 🐘', article: 'an' }, { word: 'ear 👂', article: 'an' },
+        { word: 'eye 👁️', article: 'an' }, { word: 'aeroplane ✈️', article: 'an' },
+        { word: 'computer 💻', article: 'a' }, { word: 'armchair 🛋️', article: 'an' },
+        { word: 'mouse 🐭', article: 'a' }, { word: 'yellow pen 🖊️', article: 'a' },
+        { word: 'English book 📘', article: 'an' }, { word: 'desk 🪑', article: 'a' }
+    ];
+
+    let selectedChip = null;
+    const pool = document.getElementById('word-pool');
+    const colA = document.getElementById('col-a');
+    const colAn = document.getElementById('col-an');
+
+    function initTask2() {
+        const shuffled = shuffleArray([...task2Data]);
+        shuffled.forEach(item => {
+            const chip = document.createElement('div');
+            chip.className = 'word-chip';
+            chip.innerText = item.word;
+            chip.dataset.article = item.article;
+            
+            chip.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (selectedChip === chip) {
+                    selectedChip.classList.remove('selected');
+                    selectedChip = null;
+                } else {
+                    if (selectedChip) selectedChip.classList.remove('selected');
+                    selectedChip = chip;
+                    selectedChip.classList.add('selected');
+                }
+            });
+            pool.appendChild(chip);
+        });
+    }
+
+    function setupColumn(col) {
+        col.addEventListener('click', () => {
+            if (selectedChip) {
+                col.appendChild(selectedChip);
+                selectedChip.classList.remove('selected');
+                selectedChip = null;
+            }
+        });
+    }
+    
+    pool.addEventListener('click', () => {
+        if (selectedChip) {
+            pool.appendChild(selectedChip);
+            selectedChip.classList.remove('selected');
+            selectedChip = null;
+        }
+    });
+
+    // Запуск инициализации
+    initTask1();
+    initTask2();
+    setupColumn(colA);
+    setupColumn(colAn);
+
+
+    // ==========================================
+    // 3. ОТПРАВКА И ПРОВЕРКА (Formspree Integration)
+    // ==========================================
+    const form = document.getElementById('quiz-form');
+    const studentName = document.getElementById('student-name');
+    const studentClass = document.getElementById('student-class');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (!studentName.value.trim() || !studentClass.value.trim()) {
+            alert('Ой! Не забудь написать свое Имя и Класс! 😉');
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Отправка данных... ⏳";
+
+        let totalPoints = 0;
+        let maxPoints = 35; 
+
+        // Проверка Задания 1
+        document.querySelectorAll('.t1-select').forEach(select => {
+            const word = select.getAttribute('data-word');
+            if (select.value === translations[word]) totalPoints++;
+        });
+
+        // Проверка Задания 2
+        Array.from(colA.children).forEach(chip => { if (chip.dataset.article === 'a') totalPoints++; });
+        Array.from(colAn.children).forEach(chip => { if (chip.dataset.article === 'an') totalPoints++; });
+
+        // Проверка Задания 3
+        document.querySelectorAll('.t3-input').forEach(input => {
+            let userAns = input.value.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+            if (userAns === input.getAttribute('data-answer')) totalPoints++;
+        });
+
+        // Проверка Задания 4
+        document.querySelectorAll('.t4-select').forEach(select => {
+            if (select.value === select.getAttribute('data-answer')) totalPoints++;
+        });
+
+        const percentage = Math.round((totalPoints / maxPoints) * 100);
+
+        // Подготовка данных для Formspree
+        const formData = {
+            "Имя ученика": studentName.value,
+            "Класс": studentClass.value,
+            "Баллы": `${totalPoints} из ${maxPoints}`,
+            "Процент": `${percentage}%`
+        };
+
+        // AJAX запрос к Formspree
+        fetch('https://formspree.io/f/mqpqjdby', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => {
+            if (!response.ok) {
+                console.warn('Ошибка при отправке данных на сервер.');
+            }
+            showResults(totalPoints, maxPoints, percentage);
+        })
+        .catch(error => {
+            console.error('Ошибка сети:', error);
+            showResults(totalPoints, maxPoints, percentage);
+        });
+    });
+
+    function showResults(totalPoints, maxPoints, percentage) {
+        document.querySelectorAll('input, select, .word-chip').forEach(el => {
+            el.disabled = true;
+            el.style.pointerEvents = 'none';
+        });
+        form.classList.add('locked');
+        submitBtn.style.display = 'none';
+
+        const resultContainer = document.getElementById('result-container');
+        const resultScore = document.getElementById('result-score');
+        const resultText = document.getElementById('result-text');
+        const resultEmoji = document.getElementById('result-emoji');
+        const quote = document.getElementById('quote');
+
+        resultScore.innerText = `${totalPoints} из ${maxPoints} (${percentage}%)`;
+        
+        let feedback = "";
+        let emoji = "";
+        
+        if (percentage >= 90) {
+            feedback = `Вау, ${studentName.value}! Ты супер-герой английского языка! 🌟`;
+            emoji = "🏆";
+        } else if (percentage >= 70) {
+            feedback = `Отличная работа, ${studentName.value}! Ты очень старался! 👍`;
+            emoji = "🎉";
+        } else if (percentage >= 50) {
+            feedback = `Неплохо, ${studentName.value}! Немного повтори правила, и будет идеально. ✨`;
+            emoji = "💡";
+        } else {
+            feedback = `Не унывай, ${studentName.value}! Ошибки помогают нам учиться. Попробуй еще раз! 💪`;
+            emoji = "📚";
+        }
+        
+        resultEmoji.innerText = emoji;
+        resultText.innerText = feedback;
+        
+        const quotes = [
+            "«Знание — сила!» — Ф. Бэкон",
+            "«Ученье — свет, а неученье — тьма»",
+            "«Терпение и труд всё перетрут»",
+            "«Английский язык — твой билет в мир!»"
+        ];
+        quote.innerText = quotes[Math.floor(Math.random() * quotes.length)];
+
+        resultContainer.style.display = 'block';
+        resultContainer.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
