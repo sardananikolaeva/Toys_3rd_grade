@@ -278,12 +278,10 @@
 
     <form id="quiz-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="8abf7bb6-81e9-41bd-b8b8-d5b02ab21cb2">
-        <input type="hidden" name="subject" value="Результат теста: Игрушки (3 класс)">
-        <input type="hidden" name="from_name" value="English Test Bot">
 
         <div class="student-info">
-            <input type="text" id="student-name" name="name" placeholder="Введи свое Имя 😊" required>
-            <input type="text" id="student-class" name="class" placeholder="Введи свой Класс 🏫" required>
+            <input type="text" id="student-name" placeholder="Введи свое Имя 😊" required>
+            <input type="text" id="student-class" placeholder="Введи свой Класс 🏫" required>
         </div>
 
         <!-- TASK 1 -->
@@ -383,12 +381,11 @@
     }
 
     const task2Data = [
-        { word: 'ruler 📏', article: 'a' }, { word: 'school 🏫', article: 'a' },
-        { word: 'elephant 🐘', article: 'an' }, { word: 'ear 👂', article: 'an' },
-        { word: 'eye 👁️', article: 'an' }, { word: 'aeroplane ✈️', article: 'an' },
-        { word: 'computer 💻', article: 'a' }, { word: 'armchair 🛋️', article: 'an' },
-        { word: 'mouse 🐭', article: 'a' }, { word: 'yellow pen 🖊️', article: 'a' },
-        { word: 'English book 📘', article: 'an' }, { word: 'desk 🪑', article: 'a' }
+        { word: 'ruler 📏', article: 'a' },
+        { word: 'school 🏫', article: 'a' },
+        { word: 'computer 💻', article: 'a' },
+        { word: 'elephant 🐘', article: 'an' },
+        { word: 'ear 👂', article: 'an' }
     ];
 
     let selectedChip = null;
@@ -459,7 +456,7 @@
         submitBtn.innerText = "Отправка данных... ⏳";
 
         let totalPoints = 0;
-        let maxPoints = 20; 
+        let maxPoints = 20;
 
         document.querySelectorAll('.t1-select').forEach(select => {
             const word = select.getAttribute('data-word');
@@ -480,31 +477,38 @@
 
         const percentage = Math.round((totalPoints / maxPoints) * 100);
 
-        const formData = new FormData();
-        formData.append('access_key', '8abf7bb6-81e9-41bd-b8b8-d5b02ab21cb2');
-        formData.append('subject', 'Результат теста: Игрушки (3 класс)');
-        formData.append('from_name', 'English Test Bot');
-        formData.append('name', studentName.value);
-        formData.append('class', studentClass.value);
-        formData.append('message',
-            `Имя ученика: ${studentName.value}\n` +
-            `Класс: ${studentClass.value}\n` +
-            `Баллы: ${totalPoints} из ${maxPoints}\n` +
-            `Процент: ${percentage}%`
-        );
+        const payload = {
+            access_key: '8abf7bb6-81e9-41bd-b8b8-d5b02ab21cb2',
+            subject: 'Результат теста: Игрушки (3 класс)',
+            from_name: 'English Test Bot',
+            name: studentName.value,
+            student_name: studentName.value,
+            student_class: studentClass.value,
+            score: `${totalPoints} / ${maxPoints}`,
+            percent: `${percentage}%`,
+            message: `Имя ученика: ${studentName.value}\nКласс: ${studentClass.value}\nБаллы: ${totalPoints} из ${maxPoints}\nПроцент: ${percentage}%`
+        };
 
         fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            body: formData
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
         })
-        .then(response => {
+        .then(async (response) => {
+            const data = await response.json();
+            console.log('Web3Forms response:', data);
             if (!response.ok) {
-                console.warn('Ошибка при отправке данных на сервер.');
+                console.warn('Web3Forms error:', data);
+                alert('Не удалось отправить результаты. Попробуйте ещё раз.');
             }
             showResults(totalPoints, maxPoints, percentage);
         })
         .catch(error => {
             console.error('Ошибка сети:', error);
+            alert('Ошибка сети. Проверьте интернет-соединение.');
             showResults(totalPoints, maxPoints, percentage);
         });
     });
