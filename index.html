@@ -154,7 +154,6 @@
             gap: 20px;
         }
 
-        /* Стили для Задания 2 (Сортировка) */
         .sort-pool {
             display: flex;
             flex-wrap: wrap;
@@ -224,7 +223,6 @@
 
         .sort-column[data-title="an"]::before { background-color: #ff9f43; }
 
-        /* Стили для кнопки */
         .submit-btn {
             display: block;
             width: 100%;
@@ -243,7 +241,6 @@
 
         .submit-btn:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0px var(--border); }
 
-        /* Экран результатов */
         .result-container {
             display: none;
             text-align: center;
@@ -276,10 +273,14 @@
 <body>
 
 <div class="container" id="app-container">
-    <h1>🧸 Подготовка к минимуму 📚</h1>
+    <h1>🧸 Лексический и грамматический минимум 📚</h1>
     <h2>Английский язык. 3 класс. Тема: Игрушки 🎈</h2>
 
-    <form id="quiz-form">
+    <form id="quiz-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="8abf7bb6-81e9-41bd-b8b8-d5b02ab21cb2">
+        <input type="hidden" name="subject" value="Результат теста: Игрушки (3 класс)">
+        <input type="hidden" name="from_name" value="English Test Bot">
+
         <div class="student-info">
             <input type="text" id="student-name" name="name" placeholder="Введи свое Имя 😊" required>
             <input type="text" id="student-class" name="class" placeholder="Введи свой Класс 🏫" required>
@@ -294,10 +295,7 @@
                 <div class="task-row"><span class="word">🚂 train</span><select class="t1-select" data-word="train"></select></div>
                 <div class="task-row"><span class="word">🐘 elephant</span><select class="t1-select" data-word="elephant"></select></div>
                 <div class="task-row"><span class="word">🎵 musical box</span><select class="t1-select" data-word="musical box"></select></div>
-                <div class="task-row"><span class="word">🫖 tea set</span><select class="t1-select" data-word="tea set"></select></div>
                 <div class="task-row"><span class="word">⚽ ball</span><select class="t1-select" data-word="ball"></select></div>
-                <div class="task-row"><span class="word">✈️ aeroplane</span><select class="t1-select" data-word="aeroplane"></select></div>
-                <div class="task-row"><span class="word">🐴 rocking horse</span><select class="t1-select" data-word="rocking horse"></select></div>
             </div>
         </div>
 
@@ -323,8 +321,6 @@
             <div class="task-row"><span class="word">🧸 teddy bear (Betsy)</span><input type="text" class="long-input t3-input" data-answer="betsy's teddy bear"></div>
             <div class="task-row"><span class="word">💂 toy soldier (William)</span><input type="text" class="long-input t3-input" data-answer="william's toy soldier"></div>
             <div class="task-row"><span class="word">🩰 ballerina (Rose)</span><input type="text" class="long-input t3-input" data-answer="rose's ballerina"></div>
-            <div class="task-row"><span class="word">👖 jeans (my big brother)</span><input type="text" class="long-input t3-input" data-answer="my big brother's jeans"></div>
-            <div class="task-row"><span class="word">🎒 school bag (my little sister)</span><input type="text" class="long-input t3-input" data-answer="my little sister's school bag"></div>
         </div>
 
         <!-- TASK 4 -->
@@ -333,13 +329,10 @@
             <div class="task-instruction">Выбери правильное слово для предложения (This - близко, That - далеко).</div>
             <div class="grid-2-col">
                 <div class="task-row"><span>1.</span> <select class="t4-select" data-answer="this"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a desk. <i>(близко)</i></div>
-                <div class="task-row"><span>5.</span> <select class="t4-select" data-answer="that"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a lamp. <i>(далеко)</i></div>
                 <div class="task-row"><span>2.</span> <select class="t4-select" data-answer="that"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a chair. <i>(далеко)</i></div>
-                <div class="task-row"><span>6.</span> <select class="t4-select" data-answer="this"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a toy. <i>(близко)</i></div>
                 <div class="task-row"><span>3.</span> <select class="t4-select" data-answer="that"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a bed. <i>(далеко)</i></div>
-                <div class="task-row"><span>7.</span> <select class="t4-select" data-answer="this"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a pencil. <i>(близко)</i></div>
                 <div class="task-row"><span>4.</span> <select class="t4-select" data-answer="this"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is an orange. <i>(близко)</i></div>
-                <div class="task-row"><span>8.</span> <select class="t4-select" data-answer="that"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a book. <i>(далеко)</i></div>
+                <div class="task-row"><span>5.</span> <select class="t4-select" data-answer="that"><option value="">...</option><option value="this">This</option><option value="that">That</option></select> is a lamp. <i>(далеко)</i></div>
             </div>
         </div>
 
@@ -356,9 +349,6 @@
 </div>
 
 <script>
-    // ==========================================
-    // 1. ИНИЦИАЛИЗАЦИЯ ЗАДАНИЯ 1 (Рандомные ответы)
-    // ==========================================
     const translations = {
         "doll": "кукла", "train": "поезд", "elephant": "слон",
         "musical box": "музыкальная шкатулка", "tea set": "чайный сервиз",
@@ -379,10 +369,7 @@
             const word = select.getAttribute('data-word');
             const correct = translations[word];
             
-            // Берем 2 случайных неправильных перевода
             const wrongOptions = allTranslations.filter(t => t !== correct).sort(() => 0.5 - Math.random()).slice(0, 2);
-            
-            // Объединяем и перемешиваем
             const options = shuffleArray([correct, ...wrongOptions]);
             
             select.innerHTML = '<option value="">Выбери...</option>';
@@ -395,9 +382,6 @@
         });
     }
 
-    // ==========================================
-    // 2. ИНИЦИАЛИЗАЦИЯ ЗАДАНИЯ 2 (Сортировка)
-    // ==========================================
     const task2Data = [
         { word: 'ruler 📏', article: 'a' }, { word: 'school 🏫', article: 'a' },
         { word: 'elephant 🐘', article: 'an' }, { word: 'ear 👂', article: 'an' },
@@ -453,16 +437,11 @@
         }
     });
 
-    // Запуск инициализации
     initTask1();
     initTask2();
     setupColumn(colA);
     setupColumn(colAn);
 
-
-    // ==========================================
-    // 3. ОТПРАВКА И ПРОВЕРКА (Formspree Integration)
-    // ==========================================
     const form = document.getElementById('quiz-form');
     const studentName = document.getElementById('student-name');
     const studentClass = document.getElementById('student-class');
@@ -480,47 +459,43 @@
         submitBtn.innerText = "Отправка данных... ⏳";
 
         let totalPoints = 0;
-        let maxPoints = 35; 
+        let maxPoints = 20; 
 
-        // Проверка Задания 1
         document.querySelectorAll('.t1-select').forEach(select => {
             const word = select.getAttribute('data-word');
             if (select.value === translations[word]) totalPoints++;
         });
 
-        // Проверка Задания 2
         Array.from(colA.children).forEach(chip => { if (chip.dataset.article === 'a') totalPoints++; });
         Array.from(colAn.children).forEach(chip => { if (chip.dataset.article === 'an') totalPoints++; });
 
-        // Проверка Задания 3
         document.querySelectorAll('.t3-input').forEach(input => {
             let userAns = input.value.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
             if (userAns === input.getAttribute('data-answer')) totalPoints++;
         });
 
-        // Проверка Задания 4
         document.querySelectorAll('.t4-select').forEach(select => {
             if (select.value === select.getAttribute('data-answer')) totalPoints++;
         });
 
         const percentage = Math.round((totalPoints / maxPoints) * 100);
 
-        // Подготовка данных для Formspree
-        const formData = {
-            "Имя ученика": studentName.value,
-            "Класс": studentClass.value,
-            "Баллы": `${totalPoints} из ${maxPoints}`,
-            "Процент": `${percentage}%`
-        };
+        const formData = new FormData();
+        formData.append('access_key', '8abf7bb6-81e9-41bd-b8b8-d5b02ab21cb2');
+        formData.append('subject', 'Результат теста: Игрушки (3 класс)');
+        formData.append('from_name', 'English Test Bot');
+        formData.append('name', studentName.value);
+        formData.append('class', studentClass.value);
+        formData.append('message',
+            `Имя ученика: ${studentName.value}\n` +
+            `Класс: ${studentClass.value}\n` +
+            `Баллы: ${totalPoints} из ${maxPoints}\n` +
+            `Процент: ${percentage}%`
+        );
 
-        // AJAX запрос к Formspree
-        fetch('https://formspree.io/f/mqpqjdby', {
+        fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify(formData)
+            body: formData
         })
         .then(response => {
             if (!response.ok) {
